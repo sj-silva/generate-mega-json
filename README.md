@@ -1,58 +1,68 @@
 # Generate Mega JSON
 
-[![Github Pages](https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&logo=github&logoColor=white)](https://sj-silva.github.io/generate-mega-json/)
+Automated collection, validation and publication of historical Brazilian Mega-Sena lottery results.
 
-Uma ferramenta web simples para converter o arquivo Excel da Mega-Sena em formato JSON.
+## Features
 
-## 🎯 Sobre o Projeto
+- Incremental synchronization of lottery results
+- Historical data stored in JSON format
+- Data normalization and validation
+- Duplicate detection
+- Contest sequence validation
+- Calendar date validation
+- Atomic file replacement
+- Idempotent updates
+- Automated unit tests
+- Zero external dependencies
 
-Este projeto permite que usuários convertam facilmente o arquivo Excel oficial da Mega-Sena, disponibilizado pela Caixa Econômica Federal, em um arquivo JSON estruturado. O JSON gerado inclui informações como número do concurso, data do sorteio, números sorteados e indicação de ganhadores.
+## Requirements
 
-## 🚀 Como Usar
+- Node.js 24 or later
+- Git
 
-1. Primeiro, baixe o arquivo Excel da Mega-Sena:
+## Usage
 
-   - Acesse [Loterias Caixa - Mega-Sena](https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx)
-   - Localize e baixe o arquivo `Mega-Sena.xlsx` clicando em _Download de resultados_ no topo da página
+```bash
+npm start
+```
 
-2. Converta o arquivo para JSON:
-   - Acesse nossa [página web](https://sj-silva.github.io/generate-mega-json/)
-   - Clique no botão "Iniciar Upload"
-   - Selecione o arquivo `Mega-Sena.xlsx` que você baixou
-   - Aguarde a mensagem de confirmação: "Arquivo selecionado: Mega-Sena.xlsx"
-   - Clique no botão "Converter para JSON"
-   - Quando aparecer a mensagem "Arquivo processado com sucesso!", clique em "Download JSON"
+## Running tests
 
-## 📋 Estrutura do JSON Gerado
+```bash
+npm test
+```
 
-O arquivo JSON gerado contém as seguintes informações para cada concurso:
+## Project structure
 
-- Número do concurso
-- Data do sorteio
-- Números sorteados
-- Indicação de ganhadores
+```text
+generate-mega-json/
+├── data/
+│   └── lottery-results.json
+├── src/
+│   ├── api-client.js
+│   ├── normalizer.js
+│   ├── validator.js
+│   ├── storage.js
+│   └── sync.js
+├── test/
+│   ├── normalizer.test.js
+│   └── validator.test.js
+├── index.js
+├── package.json
+├── .gitignore
+└── README.md
+```
 
-## 🛠️ Tecnologias Utilizadas
+## Data source
 
-- HTML5
-- CSS3
-- JavaScript
-- [SheetJS](https://sheetjs.com/) para processamento de arquivos Excel
+The project retrieves lottery results from the unofficial Loterias Caixa API.
 
-## 📄 Licença
+## Purpose
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+To provide a centralized, publicly accessible JSON dataset for statistical analysis, research and application development.
 
-## 👤 Autor
+This project is independent and is not affiliated with Caixa Econômica Federal.
+
+## Author
 
 Sergio Silva
-
-## ⭐ Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para:
-
-1. Fazer um Fork do projeto
-2. Criar uma Branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a Branch (`git push origin feature/AmazingFeature`)
-5. Abrir um Pull Request

@@ -1,0 +1,17 @@
+# Node.js
+node_modules/
+
+.env
+.env.*
+
+*.log
+
+*.tmp
+
+*-backup.json
+
+experiment.js
+data/test-results.json
+
+.DS_Store
+Thumbs.db
